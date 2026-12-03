@@ -13,6 +13,7 @@ import EmojiPicker from "@/components/EmojiPicker";
 import EmojiSticker from "@/components/EmojiSticker";
 import IconButton from "@/components/IconButton";
 import ImageViewer from "@/components/ImageViewer";
+import { stickerFileName } from "@/utils/stickerFileName";
 
 const PlaceholderImage = require("@/assets/images/background-image.png");
 
@@ -79,14 +80,13 @@ export default function Index() {
       }
     } else {
       try {
-        const dataUrl = await domtoimage.toJpeg(imageRef.current, {
-          quality: 0.95,
+        const dataUrl = await domtoimage.toPng(imageRef.current, {
           width: 320,
           height: 440,
         });
 
         let link = document.createElement("a");
-        link.download = "sticker-smash.jpeg";
+        link.download = stickerFileName();
         link.href = dataUrl;
         link.click();
       } catch (e) {
